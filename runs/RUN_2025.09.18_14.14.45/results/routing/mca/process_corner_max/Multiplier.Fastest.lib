@@ -1,0 +1,970 @@
+library (Multiplier) {
+  comment                        : "";
+  delay_model                    : table_lookup;
+  simulation                     : false;
+  capacitive_load_unit (1,pF);
+  leakage_power_unit             : 1pW;
+  current_unit                   : "1A";
+  pulling_resistance_unit        : "1kohm";
+  time_unit                      : "1ns";
+  voltage_unit                   : "1v";
+  library_features(report_delay_calculation);
+
+  input_threshold_pct_rise : 50;
+  input_threshold_pct_fall : 50;
+  output_threshold_pct_rise : 50;
+  output_threshold_pct_fall : 50;
+  slew_lower_threshold_pct_rise : 20;
+  slew_lower_threshold_pct_fall : 20;
+  slew_upper_threshold_pct_rise : 80;
+  slew_upper_threshold_pct_fall : 80;
+  slew_derate_from_library : 1.0;
+
+
+  nom_process                    : 1.0;
+  nom_temperature                : 100.0;
+  nom_voltage                    : 1.60;
+
+  lu_table_template(template_1) {
+    variable_1 : total_output_net_capacitance;
+    index_1 ("0.00050,  0.00166,  0.00553,  0.01838,  0.06111,  0.20321,  0.67567");
+  }
+  type ("a") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 4;
+    bit_from : 3;
+    bit_to : 0;
+  }
+  type ("b") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 4;
+    bit_from : 3;
+    bit_to : 0;
+  }
+  type ("y") {
+    base_type : array;
+    data_type : bit;
+    bit_width : 8;
+    bit_from : 7;
+    bit_to : 0;
+  }
+
+  cell ("Multiplier") {
+    bus("a") {
+      bus_type : a;
+      direction : input;
+      capacitance : 0.0000;
+    pin("a[3]") {
+      direction : input;
+      capacitance : 0.0035;
+    }
+    pin("a[2]") {
+      direction : input;
+      capacitance : 0.0033;
+    }
+    pin("a[1]") {
+      direction : input;
+      capacitance : 0.0040;
+    }
+    pin("a[0]") {
+      direction : input;
+      capacitance : 0.0035;
+    }
+    }
+    bus("b") {
+      bus_type : b;
+      direction : input;
+      capacitance : 0.0000;
+    pin("b[3]") {
+      direction : input;
+      capacitance : 0.0028;
+    }
+    pin("b[2]") {
+      direction : input;
+      capacitance : 0.0031;
+    }
+    pin("b[1]") {
+      direction : input;
+      capacitance : 0.0043;
+    }
+    pin("b[0]") {
+      direction : input;
+      capacitance : 0.0034;
+    }
+    }
+    bus("y") {
+      bus_type : y;
+      direction : output;
+      capacitance : 0.0000;
+    pin("y[7]") {
+      direction : output;
+      capacitance : 0.0015;
+      timing() {
+        related_pin : "a[3]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("5.00448,5.00773,5.01634,5.03862,5.10429,5.31841,6.03155");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05209,0.14410,0.45845,1.50125");
+	}
+	cell_fall(template_1) {
+          values("4.59409,4.59713,4.60518,4.62388,4.66936,4.80470,5.25215");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01756,0.02336,0.03902,0.08875,0.26661,0.86709");
+	}
+      }
+      timing() {
+        related_pin : "a[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.52434,4.52758,4.53620,4.55847,4.62415,4.83826,5.55140");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05209,0.14410,0.45845,1.50125");
+	}
+	cell_fall(template_1) {
+          values("4.11394,4.11698,4.12503,4.14373,4.18921,4.32456,4.77200");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01756,0.02336,0.03902,0.08875,0.26661,0.86709");
+	}
+      }
+      timing() {
+        related_pin : "a[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.45286,4.45611,4.46472,4.48700,4.55267,4.76679,5.47993");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05209,0.14410,0.45845,1.50125");
+	}
+	cell_fall(template_1) {
+          values("4.04247,4.04551,4.05356,4.07226,4.11774,4.25309,4.70053");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01756,0.02336,0.03902,0.08875,0.26661,0.86709");
+	}
+      }
+      timing() {
+        related_pin : "a[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("3.94500,3.94824,3.95686,3.97914,4.04481,4.25892,4.97207");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05209,0.14410,0.45845,1.50125");
+	}
+	cell_fall(template_1) {
+          values("3.53460,3.53764,3.54569,3.56440,3.60988,3.74522,4.19267");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01756,0.02336,0.03902,0.08875,0.26661,0.86709");
+	}
+      }
+      timing() {
+        related_pin : "b[3]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("5.02017,5.02341,5.03202,5.05430,5.11997,5.33409,6.04723");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05209,0.14410,0.45845,1.50125");
+	}
+	cell_fall(template_1) {
+          values("4.60977,4.61281,4.62086,4.63956,4.68504,4.82039,5.26783");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01756,0.02336,0.03902,0.08875,0.26661,0.86709");
+	}
+      }
+      timing() {
+        related_pin : "b[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.04252,4.04576,4.05438,4.07666,4.14233,4.35644,5.06959");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05209,0.14410,0.45845,1.50125");
+	}
+	cell_fall(template_1) {
+          values("3.63212,3.63516,3.64321,3.66192,3.70740,3.84274,4.29019");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01756,0.02336,0.03902,0.08875,0.26661,0.86709");
+	}
+      }
+      timing() {
+        related_pin : "b[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.69920,4.70244,4.71106,4.73334,4.79901,5.01312,5.72627");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05209,0.14410,0.45845,1.50125");
+	}
+	cell_fall(template_1) {
+          values("4.28880,4.29184,4.29989,4.31860,4.36408,4.49942,4.94687");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01756,0.02336,0.03902,0.08875,0.26661,0.86709");
+	}
+      }
+      timing() {
+        related_pin : "b[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.96991,4.97316,4.98177,5.00405,5.06972,5.28384,5.99698");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05209,0.14410,0.45845,1.50125");
+	}
+	cell_fall(template_1) {
+          values("4.55951,4.56256,4.57061,4.58931,4.63479,4.77013,5.21758");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01756,0.02336,0.03902,0.08875,0.26661,0.86709");
+	}
+      }
+    }
+    pin("y[6]") {
+      direction : output;
+      capacitance : 0.0009;
+      timing() {
+        related_pin : "a[3]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("5.10142,5.10459,5.11299,5.13440,5.19866,5.41323,6.13849");
+	}
+	rise_transition(template_1) {
+          values("0.01701,0.01937,0.02645,0.05040,0.13967,0.45259,1.51126");
+	}
+	cell_fall(template_1) {
+          values("5.42427,5.42667,5.43335,5.44894,5.48375,5.57815,5.88765");
+	}
+	fall_transition(template_1) {
+          values("0.01487,0.01652,0.02125,0.03309,0.06641,0.18325,0.59917");
+	}
+      }
+      timing() {
+        related_pin : "a[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.62127,4.62444,4.63284,4.65425,4.71851,4.93308,5.65834");
+	}
+	rise_transition(template_1) {
+          values("0.01701,0.01937,0.02645,0.05040,0.13967,0.45259,1.51126");
+	}
+	cell_fall(template_1) {
+          values("4.94412,4.94652,4.95320,4.96879,5.00360,5.09800,5.40750");
+	}
+	fall_transition(template_1) {
+          values("0.01487,0.01652,0.02125,0.03309,0.06641,0.18325,0.59917");
+	}
+      }
+      timing() {
+        related_pin : "a[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.54980,4.55297,4.56137,4.58278,4.64704,4.86161,5.58687");
+	}
+	rise_transition(template_1) {
+          values("0.01701,0.01937,0.02645,0.05040,0.13967,0.45259,1.51126");
+	}
+	cell_fall(template_1) {
+          values("4.87265,4.87505,4.88173,4.89732,4.93213,5.02653,5.33603");
+	}
+	fall_transition(template_1) {
+          values("0.01487,0.01652,0.02125,0.03309,0.06641,0.18325,0.59917");
+	}
+      }
+      timing() {
+        related_pin : "a[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.04194,4.04511,4.05351,4.07492,4.13918,4.35375,5.07901");
+	}
+	rise_transition(template_1) {
+          values("0.01701,0.01937,0.02645,0.05040,0.13967,0.45259,1.51126");
+	}
+	cell_fall(template_1) {
+          values("4.36479,4.36718,4.37386,4.38946,4.42426,4.51866,4.82817");
+	}
+	fall_transition(template_1) {
+          values("0.01487,0.01652,0.02125,0.03309,0.06641,0.18325,0.59917");
+	}
+      }
+      timing() {
+        related_pin : "b[3]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("5.11710,5.12027,5.12867,5.15008,5.21434,5.42891,6.15417");
+	}
+	rise_transition(template_1) {
+          values("0.01701,0.01937,0.02645,0.05040,0.13967,0.45259,1.51126");
+	}
+	cell_fall(template_1) {
+          values("5.43995,5.44235,5.44903,5.46462,5.49943,5.59383,5.90333");
+	}
+	fall_transition(template_1) {
+          values("0.01487,0.01652,0.02125,0.03309,0.06641,0.18325,0.59917");
+	}
+      }
+      timing() {
+        related_pin : "b[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.13946,4.14263,4.15103,4.17244,4.23670,4.45127,5.17653");
+	}
+	rise_transition(template_1) {
+          values("0.01701,0.01937,0.02645,0.05040,0.13967,0.45259,1.51126");
+	}
+	cell_fall(template_1) {
+          values("4.46231,4.46470,4.47138,4.48698,4.52179,4.61618,4.92569");
+	}
+	fall_transition(template_1) {
+          values("0.01487,0.01652,0.02125,0.03309,0.06641,0.18325,0.59917");
+	}
+      }
+      timing() {
+        related_pin : "b[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.79614,4.79931,4.80771,4.82912,4.89338,5.10795,5.83321");
+	}
+	rise_transition(template_1) {
+          values("0.01701,0.01937,0.02645,0.05040,0.13967,0.45259,1.51126");
+	}
+	cell_fall(template_1) {
+          values("5.11899,5.12138,5.12806,5.14366,5.17846,5.27286,5.58237");
+	}
+	fall_transition(template_1) {
+          values("0.01487,0.01652,0.02125,0.03309,0.06641,0.18325,0.59917");
+	}
+      }
+      timing() {
+        related_pin : "b[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("5.06685,5.07002,5.07842,5.09983,5.16409,5.37866,6.10392");
+	}
+	rise_transition(template_1) {
+          values("0.01701,0.01937,0.02645,0.05040,0.13967,0.45259,1.51126");
+	}
+	cell_fall(template_1) {
+          values("5.38970,5.39210,5.39878,5.41437,5.44918,5.54358,5.85308");
+	}
+	fall_transition(template_1) {
+          values("0.01487,0.01652,0.02125,0.03309,0.06641,0.18325,0.59917");
+	}
+      }
+    }
+    pin("y[5]") {
+      direction : output;
+      capacitance : 0.0012;
+      timing() {
+        related_pin : "a[3]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("5.02698,5.03021,5.03884,5.06112,5.12678,5.34085,6.05353");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05210,0.14415,0.45847,1.50094");
+	}
+	cell_fall(template_1) {
+          values("5.42410,5.42714,5.43519,5.45388,5.49938,5.63471,6.08197");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01755,0.02337,0.03903,0.08874,0.26669,0.86746");
+	}
+      }
+      timing() {
+        related_pin : "a[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.54683,4.55007,4.55869,4.58097,4.64663,4.86070,5.57338");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05210,0.14415,0.45847,1.50094");
+	}
+	cell_fall(template_1) {
+          values("4.94395,4.94699,4.95504,4.97373,5.01923,5.15457,5.60182");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01755,0.02337,0.03903,0.08874,0.26669,0.86746");
+	}
+      }
+      timing() {
+        related_pin : "a[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.47536,4.47859,4.48722,4.50950,4.57516,4.78923,5.50191");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05210,0.14415,0.45847,1.50094");
+	}
+	cell_fall(template_1) {
+          values("4.87248,4.87552,4.88357,4.90226,4.94776,5.08309,5.53035");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01755,0.02337,0.03903,0.08874,0.26669,0.86746");
+	}
+      }
+      timing() {
+        related_pin : "a[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("3.96750,3.97073,3.97936,4.00164,4.06730,4.28137,4.99405");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05210,0.14415,0.45847,1.50094");
+	}
+	cell_fall(template_1) {
+          values("4.36462,4.36766,4.37570,4.39440,4.43990,4.57523,5.02249");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01755,0.02337,0.03903,0.08874,0.26669,0.86746");
+	}
+      }
+      timing() {
+        related_pin : "b[3]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("5.04266,5.04590,5.05452,5.07680,5.14246,5.35653,6.06921");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05210,0.14415,0.45847,1.50094");
+	}
+	cell_fall(template_1) {
+          values("5.43978,5.44282,5.45087,5.46956,5.51506,5.65039,6.09765");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01755,0.02337,0.03903,0.08874,0.26669,0.86746");
+	}
+      }
+      timing() {
+        related_pin : "b[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.06502,4.06825,4.07688,4.09916,4.16482,4.37889,5.09157");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05210,0.14415,0.45847,1.50094");
+	}
+	cell_fall(template_1) {
+          values("4.46214,4.46518,4.47323,4.49192,4.53742,4.67275,5.12001");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01755,0.02337,0.03903,0.08874,0.26669,0.86746");
+	}
+      }
+      timing() {
+        related_pin : "b[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.72170,4.72493,4.73356,4.75584,4.82150,5.03557,5.74825");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05210,0.14415,0.45847,1.50094");
+	}
+	cell_fall(template_1) {
+          values("5.11882,5.12186,5.12990,5.14860,5.19410,5.32943,5.77669");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01755,0.02337,0.03903,0.08874,0.26669,0.86746");
+	}
+      }
+      timing() {
+        related_pin : "b[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.99241,4.99564,5.00427,5.02655,5.09221,5.30628,6.01896");
+	}
+	rise_transition(template_1) {
+          values("0.01570,0.01818,0.02599,0.05210,0.14415,0.45847,1.50094");
+	}
+	cell_fall(template_1) {
+          values("5.38953,5.39257,5.40062,5.41931,5.46481,5.60014,6.04740");
+	}
+	fall_transition(template_1) {
+          values("0.01540,0.01755,0.02337,0.03903,0.08874,0.26669,0.86746");
+	}
+      }
+    }
+    pin("y[4]") {
+      direction : output;
+      capacitance : 0.0011;
+      timing() {
+        related_pin : "a[3]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.74259,4.74667,4.75700,4.78113,4.84690,5.06192,5.77539");
+	}
+	rise_transition(template_1) {
+          values("0.02213,0.02509,0.03262,0.05611,0.14505,0.45850,1.50312");
+	}
+	cell_fall(template_1) {
+          values("4.24496,4.24797,4.25594,4.27460,4.32015,4.45552,4.90328");
+	}
+	fall_transition(template_1) {
+          values("0.01550,0.01772,0.02342,0.03908,0.08880,0.26578,0.86364");
+	}
+      }
+      timing() {
+        related_pin : "a[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.26244,4.26653,4.27685,4.30098,4.36675,4.58177,5.29525");
+	}
+	rise_transition(template_1) {
+          values("0.02213,0.02509,0.03262,0.05611,0.14505,0.45850,1.50312");
+	}
+	cell_fall(template_1) {
+          values("3.76481,3.76782,3.77580,3.79446,3.84001,3.97538,4.42313");
+	}
+	fall_transition(template_1) {
+          values("0.01550,0.01772,0.02342,0.03908,0.08880,0.26578,0.86364");
+	}
+      }
+      timing() {
+        related_pin : "a[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.19097,4.19505,4.20538,4.22951,4.29528,4.51030,5.22377");
+	}
+	rise_transition(template_1) {
+          values("0.02213,0.02509,0.03262,0.05611,0.14505,0.45850,1.50312");
+	}
+	cell_fall(template_1) {
+          values("3.69334,3.69635,3.70433,3.72299,3.76853,3.90391,4.35166");
+	}
+	fall_transition(template_1) {
+          values("0.01550,0.01772,0.02342,0.03908,0.08880,0.26578,0.86364");
+	}
+      }
+      timing() {
+        related_pin : "a[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("3.68311,3.68719,3.69751,3.72165,3.78742,4.00244,4.71591");
+	}
+	rise_transition(template_1) {
+          values("0.02213,0.02509,0.03262,0.05611,0.14505,0.45850,1.50312");
+	}
+	cell_fall(template_1) {
+          values("3.18547,3.18849,3.19646,3.21512,3.26067,3.39604,3.84379");
+	}
+	fall_transition(template_1) {
+          values("0.01550,0.01772,0.02342,0.03908,0.08880,0.26578,0.86364");
+	}
+      }
+      timing() {
+        related_pin : "b[3]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.75827,4.76235,4.77268,4.79681,4.86258,5.07760,5.79107");
+	}
+	rise_transition(template_1) {
+          values("0.02213,0.02509,0.03262,0.05611,0.14505,0.45850,1.50312");
+	}
+	cell_fall(template_1) {
+          values("4.26064,4.26365,4.27163,4.29028,4.33583,4.47120,4.91896");
+	}
+	fall_transition(template_1) {
+          values("0.01550,0.01772,0.02342,0.03908,0.08880,0.26578,0.86364");
+	}
+      }
+      timing() {
+        related_pin : "b[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("3.78063,3.78471,3.79503,3.81917,3.88494,4.09996,4.81343");
+	}
+	rise_transition(template_1) {
+          values("0.02213,0.02509,0.03262,0.05611,0.14505,0.45850,1.50312");
+	}
+	cell_fall(template_1) {
+          values("3.28299,3.28601,3.29398,3.31264,3.35819,3.49356,3.94131");
+	}
+	fall_transition(template_1) {
+          values("0.01550,0.01772,0.02342,0.03908,0.08880,0.26578,0.86364");
+	}
+      }
+      timing() {
+        related_pin : "b[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.43730,4.44139,4.45171,4.47585,4.54162,4.75664,5.47011");
+	}
+	rise_transition(template_1) {
+          values("0.02213,0.02509,0.03262,0.05611,0.14505,0.45850,1.50312");
+	}
+	cell_fall(template_1) {
+          values("3.93967,3.94269,3.95066,3.96932,4.01487,4.15024,4.59799");
+	}
+	fall_transition(template_1) {
+          values("0.01550,0.01772,0.02342,0.03908,0.08880,0.26578,0.86364");
+	}
+      }
+      timing() {
+        related_pin : "b[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.70802,4.71210,4.72243,4.74656,4.81233,5.02735,5.74082");
+	}
+	rise_transition(template_1) {
+          values("0.02213,0.02509,0.03262,0.05611,0.14505,0.45850,1.50312");
+	}
+	cell_fall(template_1) {
+          values("4.21039,4.21340,4.22137,4.24003,4.28558,4.42095,4.86871");
+	}
+	fall_transition(template_1) {
+          values("0.01550,0.01772,0.02342,0.03908,0.08880,0.26578,0.86364");
+	}
+      }
+    }
+    pin("y[3]") {
+      direction : output;
+      capacitance : 0.0020;
+      timing() {
+        related_pin : "a[3]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.19930,4.20311,4.21278,4.23614,4.30172,4.51704,5.22970");
+	}
+	rise_transition(template_1) {
+          values("0.02017,0.02286,0.03032,0.05458,0.14472,0.45856,1.50530");
+	}
+	cell_fall(template_1) {
+          values("3.68755,3.69057,3.69854,3.71722,3.76280,3.89819,4.34552");
+	}
+	fall_transition(template_1) {
+          values("0.01543,0.01767,0.02330,0.03905,0.08874,0.26583,0.86371");
+	}
+      }
+      timing() {
+        related_pin : "a[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("3.71916,3.72296,3.73263,3.75599,3.82157,4.03690,4.74956");
+	}
+	rise_transition(template_1) {
+          values("0.02017,0.02286,0.03032,0.05458,0.14472,0.45856,1.50530");
+	}
+	cell_fall(template_1) {
+          values("3.20740,3.21042,3.21840,3.23707,3.28265,3.41804,3.86538");
+	}
+	fall_transition(template_1) {
+          values("0.01543,0.01767,0.02330,0.03905,0.08874,0.26583,0.86371");
+	}
+      }
+      timing() {
+        related_pin : "a[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("3.64768,3.65149,3.66116,3.68452,3.75010,3.96543,4.67808");
+	}
+	rise_transition(template_1) {
+          values("0.02017,0.02286,0.03032,0.05458,0.14472,0.45856,1.50530");
+	}
+	cell_fall(template_1) {
+          values("3.13593,3.13895,3.14692,3.16560,3.21118,3.34657,3.79391");
+	}
+	fall_transition(template_1) {
+          values("0.01543,0.01767,0.02330,0.03905,0.08874,0.26583,0.86371");
+	}
+      }
+      timing() {
+        related_pin : "a[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("3.13982,3.14363,3.15329,3.17665,3.24224,3.45756,4.17022");
+	}
+	rise_transition(template_1) {
+          values("0.02017,0.02286,0.03032,0.05458,0.14472,0.45856,1.50530");
+	}
+	cell_fall(template_1) {
+          values("2.62806,2.63109,2.63906,2.65774,2.70332,2.83871,3.28604");
+	}
+	fall_transition(template_1) {
+          values("0.01543,0.01767,0.02330,0.03905,0.08874,0.26583,0.86371");
+	}
+      }
+      timing() {
+        related_pin : "b[3]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.21498,4.21879,4.22846,4.25182,4.31740,4.53272,5.24538");
+	}
+	rise_transition(template_1) {
+          values("0.02017,0.02286,0.03032,0.05458,0.14472,0.45856,1.50530");
+	}
+	cell_fall(template_1) {
+          values("3.70323,3.70625,3.71422,3.73290,3.77848,3.91387,4.36121");
+	}
+	fall_transition(template_1) {
+          values("0.01543,0.01767,0.02330,0.03905,0.08874,0.26583,0.86371");
+	}
+      }
+      timing() {
+        related_pin : "b[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("3.23734,3.24115,3.25081,3.27417,3.33976,3.55508,4.26774");
+	}
+	rise_transition(template_1) {
+          values("0.02017,0.02286,0.03032,0.05458,0.14472,0.45856,1.50530");
+	}
+	cell_fall(template_1) {
+          values("2.72558,2.72861,2.73658,2.75526,2.80084,2.93623,3.38356");
+	}
+	fall_transition(template_1) {
+          values("0.01543,0.01767,0.02330,0.03905,0.08874,0.26583,0.86371");
+	}
+      }
+      timing() {
+        related_pin : "b[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("3.89402,3.89782,3.90749,3.93085,3.99644,4.21176,4.92442");
+	}
+	rise_transition(template_1) {
+          values("0.02017,0.02286,0.03032,0.05458,0.14472,0.45856,1.50530");
+	}
+	cell_fall(template_1) {
+          values("3.38226,3.38529,3.39326,3.41194,3.45751,3.59291,4.04024");
+	}
+	fall_transition(template_1) {
+          values("0.01543,0.01767,0.02330,0.03905,0.08874,0.26583,0.86371");
+	}
+      }
+      timing() {
+        related_pin : "b[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("4.16473,4.16854,4.17821,4.20157,4.26715,4.48247,5.19513");
+	}
+	rise_transition(template_1) {
+          values("0.02017,0.02286,0.03032,0.05458,0.14472,0.45856,1.50530");
+	}
+	cell_fall(template_1) {
+          values("3.65297,3.65600,3.66397,3.68265,3.72823,3.86362,4.31095");
+	}
+	fall_transition(template_1) {
+          values("0.01543,0.01767,0.02330,0.03905,0.08874,0.26583,0.86371");
+	}
+      }
+    }
+    pin("y[2]") {
+      direction : output;
+      capacitance : 0.0010;
+      timing() {
+        related_pin : "a[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("2.67449,2.67846,2.68852,2.71235,2.77805,2.99319,3.70634");
+	}
+	rise_transition(template_1) {
+          values("0.02135,0.02421,0.03171,0.05550,0.14492,0.45852,1.50398");
+	}
+	cell_fall(template_1) {
+          values("2.27797,2.28099,2.28896,2.30763,2.35319,2.48857,2.93614");
+	}
+	fall_transition(template_1) {
+          values("0.01547,0.01769,0.02337,0.03907,0.08877,0.26580,0.86368");
+	}
+      }
+      timing() {
+        related_pin : "a[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("2.71937,2.72334,2.73341,2.75723,2.82293,3.03807,3.75122");
+	}
+	rise_transition(template_1) {
+          values("0.02135,0.02421,0.03171,0.05550,0.14492,0.45852,1.50398");
+	}
+	cell_fall(template_1) {
+          values("2.33826,2.34128,2.34925,2.36792,2.41348,2.54886,2.99642");
+	}
+	fall_transition(template_1) {
+          values("0.01547,0.01769,0.02337,0.03907,0.08877,0.26580,0.86368");
+	}
+      }
+      timing() {
+        related_pin : "a[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("2.13276,2.13673,2.14680,2.17062,2.23632,2.45146,3.16461");
+	}
+	rise_transition(template_1) {
+          values("0.02135,0.02421,0.03171,0.05550,0.14492,0.45852,1.50398");
+	}
+	cell_fall(template_1) {
+          values("1.70363,1.70665,1.71462,1.73329,1.77885,1.91423,2.36179");
+	}
+	fall_transition(template_1) {
+          values("0.01547,0.01769,0.02337,0.03907,0.08877,0.26580,0.86368");
+	}
+      }
+      timing() {
+        related_pin : "b[2]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("2.20161,2.20559,2.21565,2.23948,2.30518,2.52031,3.23347");
+	}
+	rise_transition(template_1) {
+          values("0.02135,0.02421,0.03171,0.05550,0.14492,0.45852,1.50398");
+	}
+	cell_fall(template_1) {
+          values("1.77248,1.77550,1.78348,1.80214,1.84771,1.98309,2.43065");
+	}
+	fall_transition(template_1) {
+          values("0.01547,0.01769,0.02337,0.03907,0.08877,0.26580,0.86368");
+	}
+      }
+      timing() {
+        related_pin : "b[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("2.74677,2.75075,2.76081,2.78464,2.85033,3.06547,3.77862");
+	}
+	rise_transition(template_1) {
+          values("0.02135,0.02421,0.03171,0.05550,0.14492,0.45852,1.50398");
+	}
+	cell_fall(template_1) {
+          values("2.39537,2.39839,2.40636,2.42503,2.47059,2.60597,3.05354");
+	}
+	fall_transition(template_1) {
+          values("0.01547,0.01769,0.02337,0.03907,0.08877,0.26580,0.86368");
+	}
+      }
+      timing() {
+        related_pin : "b[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("2.79751,2.80149,2.81155,2.83538,2.90108,3.11622,3.82937");
+	}
+	rise_transition(template_1) {
+          values("0.02135,0.02421,0.03171,0.05550,0.14492,0.45852,1.50398");
+	}
+	cell_fall(template_1) {
+          values("2.45261,2.45563,2.46360,2.48227,2.52783,2.66321,3.11077");
+	}
+	fall_transition(template_1) {
+          values("0.01547,0.01769,0.02337,0.03907,0.08877,0.26580,0.86368");
+	}
+      }
+    }
+    pin("y[1]") {
+      direction : output;
+      capacitance : 0.0010;
+      timing() {
+        related_pin : "a[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("1.82645,1.83071,1.84145,1.86607,1.93196,2.14679,2.86078");
+	}
+	rise_transition(template_1) {
+          values("0.02337,0.02651,0.03408,0.05707,0.14525,0.45845,1.50172");
+	}
+	cell_fall(template_1) {
+          values("1.41808,1.42110,1.42907,1.44772,1.49327,1.62863,2.07648");
+	}
+	fall_transition(template_1) {
+          values("0.01551,0.01773,0.02345,0.03909,0.08882,0.26577,0.86363");
+	}
+      }
+      timing() {
+        related_pin : "a[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("1.77023,1.77449,1.78523,1.80985,1.87575,2.09057,2.80456");
+	}
+	rise_transition(template_1) {
+          values("0.02337,0.02651,0.03408,0.05707,0.14525,0.45845,1.50172");
+	}
+	cell_fall(template_1) {
+          values("1.37290,1.37591,1.38388,1.40254,1.44808,1.58345,2.03129");
+	}
+	fall_transition(template_1) {
+          values("0.01551,0.01773,0.02345,0.03909,0.08882,0.26577,0.86363");
+	}
+      }
+      timing() {
+        related_pin : "b[1]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("1.86433,1.86859,1.87933,1.90395,1.96985,2.18467,2.89866");
+	}
+	rise_transition(template_1) {
+          values("0.02337,0.02651,0.03408,0.05707,0.14525,0.45845,1.50172");
+	}
+	cell_fall(template_1) {
+          values("1.45230,1.45531,1.46328,1.48194,1.52748,1.66285,2.11070");
+	}
+	fall_transition(template_1) {
+          values("0.01551,0.01773,0.02345,0.03909,0.08882,0.26577,0.86363");
+	}
+      }
+      timing() {
+        related_pin : "b[0]";
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("1.86569,1.86995,1.88069,1.90531,1.97121,2.18603,2.90002");
+	}
+	rise_transition(template_1) {
+          values("0.02337,0.02651,0.03408,0.05707,0.14525,0.45845,1.50172");
+	}
+	cell_fall(template_1) {
+          values("1.48392,1.48694,1.49491,1.51356,1.55911,1.69447,2.14232");
+	}
+	fall_transition(template_1) {
+          values("0.01551,0.01773,0.02345,0.03909,0.08882,0.26577,0.86363");
+	}
+      }
+    }
+    pin("y[0]") {
+      direction : output;
+      capacitance : 0.0009;
+      timing() {
+        related_pin : "a[0]";
+        timing_sense : positive_unate;
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("1.16800,1.17169,1.18104,1.20592,1.27954,1.50451,2.19760");
+	}
+	rise_transition(template_1) {
+          values("0.01209,0.01553,0.02592,0.05931,0.16650,0.49614,1.50721");
+	}
+	cell_fall(template_1) {
+          values("1.20277,1.20615,1.21414,1.23095,1.26913,1.37393,1.69310");
+	}
+	fall_transition(template_1) {
+          values("0.01268,0.01507,0.02089,0.03522,0.07664,0.21225,0.63831");
+	}
+      }
+      timing() {
+        related_pin : "b[0]";
+        timing_sense : positive_unate;
+        timing_type : combinational;
+	cell_rise(template_1) {
+          values("1.29515,1.29884,1.30819,1.33307,1.40669,1.63166,2.32475");
+	}
+	rise_transition(template_1) {
+          values("0.01209,0.01553,0.02592,0.05931,0.16650,0.49614,1.50721");
+	}
+	cell_fall(template_1) {
+          values("1.30971,1.31309,1.32108,1.33789,1.37607,1.48087,1.80004");
+	}
+	fall_transition(template_1) {
+          values("0.01268,0.01507,0.02089,0.03522,0.07664,0.21225,0.63831");
+	}
+      }
+    }
+    }
+  }
+
+}

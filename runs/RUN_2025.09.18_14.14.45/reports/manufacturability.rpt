@@ -1,0 +1,19 @@
+Design Name: Multiplier
+Run Directory: /openlane/designs/Multiplier/runs/RUN_2025.09.18_14.14.45
+----------------------------------------
+
+Magic DRC Summary:
+Source: /openlane/designs/Multiplier/runs/RUN_2025.09.18_14.14.45/reports/signoff/drc.rpt
+Total Magic DRC violations is 0
+----------------------------------------
+
+LVS Summary:
+Source: /openlane/designs/Multiplier/runs/RUN_2025.09.18_14.14.45/logs/signoff/39-Multiplier.lef.lvs.log
+Number of nets: 95                         |Number of nets: 95                         
+Design is LVS clean.
+----------------------------------------
+
+Antenna Summary:
+Source: /openlane/designs/Multiplier/runs/RUN_2025.09.18_14.14.45/logs/signoff/41-arc.log
+Pin violations: 1
+Net violations: 1

@@ -1,0 +1,4 @@
+[WARNING STA-0337] port 'clk' not found.
+[WARNING STA-0337] port 'clk' not found.
+[WARNING STA-0559] transition time can not be specified for virtual clocks.
+[WARNING IFP-0028] Core area lower left (10.000, 10.000) snapped to (10.120, 10.880).
