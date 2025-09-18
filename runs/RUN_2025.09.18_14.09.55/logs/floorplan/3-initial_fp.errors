@@ -1,0 +1,1 @@
+Error: floorplan.tcl, 59 can't read "::env(DIE_AREA)": no such variable
